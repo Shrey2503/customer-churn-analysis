@@ -1,15 +1,30 @@
-# Customer Churn Analysis using SQL and Python
+# 📉 Customer Churn Analysis using SQL & Python
 
-An end-to-end customer churn analysis project built with **SQLite, Python, Pandas, NumPy, Matplotlib, and Seaborn**. The project demonstrates how to clean raw customer data, engineer churn-related features, merge multiple tables, analyze customer behavior, and generate business insights.
-The final dataset contains customer demographics, subscription information, support interactions, churn indicators, and engineered churn-risk features used for exploratory analysis and business insight generation.
+An end-to-end **Customer Churn Analysis** project using **SQLite, Python, Pandas, NumPy, Matplotlib, and Seaborn**.
 
-## Project Objective
-
-The goal of this project is to identify patterns associated with customer churn and understand how subscription type, contract type, charges, complaints, escalations, and churn score relate to customer retention.
+The project combines customer, subscription, and support data to identify patterns associated with customer churn and generate business insights related to **customer retention, revenue at risk, complaints, escalations, and churn risk**.
 
 ---
 
-## Files Included
+## 🎯 Project Objective
+
+The objective is to understand **why customers churn** and identify customer characteristics and behaviors associated with higher churn risk.
+
+The analysis investigates the relationship between:
+
+* Subscription type
+* Plan type
+* Contract type
+* Monthly charges
+* Customer lifetime value
+* Complaints
+* Support escalations
+* Churn score
+* Customer demographics
+
+---
+
+## 🗂️ Project Structure
 
 ```text
 customer-churn-analysis/
@@ -31,23 +46,23 @@ customer-churn-analysis/
 
 ### File Description
 
-* **customer_churn_data_raw.xlsx** – Raw source data with three sheets:
-
-  * `db_customer`
-  * `db_subscription`
-  * `db_support`
-* **customer_churn.db** – SQLite database containing the same three tables.
-* **exported_churn_data.csv** – Final merged and cleaned churn dataset created from the notebook.
-* **Churn_Analysis.ipynb** – Complete analysis notebook.
-* **Test_Database.sqlite** – Separate SQLite practice database used for SQL operations.
+| File                           | Description                                                                |
+| ------------------------------ | -------------------------------------------------------------------------- |
+| `customer_churn_data_raw.xlsx` | Raw source data containing customer, subscription, and support information |
+| `customer_churn.db`            | SQLite database containing the source tables                               |
+| `exported_churn_data.csv`      | Final merged and cleaned analytical dataset                                |
+| `Churn_Analysis.ipynb`         | Complete Python and SQL analysis                                           |
+| `Test_Database.sqlite`         | Separate SQLite practice database used during SQL development              |
 
 ---
 
-## Dataset Structure
+## 🗄️ Dataset Structure
 
-### Customer Table (`db_customer`)
+The original dataset consists of three main tables.
 
-Contains customer demographics:
+### Customer — `db_customer`
+
+Contains customer demographic information:
 
 * Customer ID
 * Name
@@ -56,9 +71,9 @@ Contains customer demographics:
 * Gender
 * Date of Birth
 
-### Subscription Table (`db_subscription`)
+### Subscription — `db_subscription`
 
-Contains subscription details:
+Contains subscription and financial information:
 
 * Subscription type
 * Plan type
@@ -70,9 +85,9 @@ Contains subscription details:
 * Customer lifetime value (CLTV)
 * Churn score
 
-### Support Table (`db_support`)
+### Support — `db_support`
 
-Contains support interactions:
+Contains customer support information:
 
 * Complaint date
 * Escalation flag
@@ -80,31 +95,63 @@ Contains support interactions:
 
 ---
 
-## Workflow Performed
+## 🔄 Data Analysis Workflow
+
+```text
+Raw Excel Data
+      │
+      ▼
+SQLite Database
+      │
+      ▼
+Data Extraction
+      │
+      ▼
+Data Cleaning
+      │
+      ▼
+Feature Engineering
+      │
+      ▼
+Table Merging
+      │
+      ▼
+Churn Analysis
+      │
+      ▼
+EDA & Visualization
+      │
+      ▼
+Business Insights
+```
 
 ### 1. Data Extraction
 
-* Connected to SQLite using `sqlite3`
-* Loaded all tables into Pandas DataFrames
+* Connected to SQLite using Python's `sqlite3` library
+* Loaded the source tables into Pandas DataFrames
 
 ### 2. Data Cleaning
 
-* Renamed columns
-* Removed unnecessary columns (`interests`, `pincode`, `col_1`, `comment`)
-* Converted date columns to datetime format
-* Standardized gender values
-* Filled missing country values using state-country mapping
+The analysis included:
+
+* Renaming columns
+* Removing unnecessary columns
+* Converting date columns to datetime format
+* Standardizing gender values
+* Handling missing country values using state-country mapping
 
 ### 3. Feature Engineering
 
-* Created `churn_flag`
-* Calculated `complaint_count`
-* Merged customer, subscription, and support tables
-* Exported the final analytical dataset to CSV
+Created additional analytical features including:
+
+* `churn_flag`
+* `complaint_count`
+
+The customer, subscription, and support tables were then merged into a single analytical dataset.
 
 ### 4. Business Metrics
 
-Calculated:
+Calculated metrics including:
 
 * Churn Rate
 * Retention Rate
@@ -115,91 +162,129 @@ Calculated:
 * Revenue at Risk
 * Escalation Rate
 * Average Complaints per User
-* Correlation between Escalation and Churn
+* Relationship between Escalation and Churn
 * Churn Risk Segmentation
 
-### 5. Visualizations
+---
 
-Created visualizations using **Matplotlib** and **Seaborn**:
+## 📊 Exploratory Data Analysis
 
-* Monthly churn trend
+The project uses **Matplotlib** and **Seaborn** to explore customer churn patterns through:
+
+* Monthly churn trends
 * Churn by plan type
 * Churn by state
 * Churn by cancellation reason
-* Correlation heatmap
-* Pairplot
-* Catplot
-* Pivot table summaries
+* Correlation heatmaps
+* Pairplots
+* Catplots
+* Pivot table analysis
 
-### 6. SQL Practice
+---
 
-Demonstrated:
+## 🧮 SQL Analysis
+
+SQLite was used for database operations and SQL practice.
+
+The project demonstrates:
 
 * Table creation
 * Data insertion
 * Data retrieval
-* Aggregation queries using SQLite and Pandas
+* Aggregation
+* Filtering
+* SQL-based analysis with Pandas
 
 ---
 
-## Key Insights
+## 💡 Key Insights
 
-* Customers with **month-to-month contracts** showed higher churn.
+The analysis identified several notable churn patterns:
+
+* **Month-to-month contracts** showed higher churn compared with longer-term contracts.
 * Certain **plan types** experienced significantly higher churn rates.
 * Customers with **higher churn scores** were more likely to churn.
-* Complaint escalations showed a positive relationship with churn.
-* Revenue from churned customers represented measurable **revenue at risk**.
+* **Support complaint escalations** showed a positive relationship with churn.
+* Customers who churned represented measurable **revenue at risk**.
+
+These findings can help businesses identify high-risk customer groups and focus retention efforts where they may have the greatest impact.
 
 ---
 
-## Technologies Used
+## 🛠️ Technologies Used
 
-* Python 3
-* Pandas
-* NumPy
-* Matplotlib
-* Seaborn
-* SQLite
-* Jupyter Notebook
-
----
-
-## How to Run
-
-1. Clone the repository.
-2. Install dependencies:
-
-   ```bash
-   pip install pandas numpy matplotlib seaborn jupyter
-   ```
-3. Place the database and notebook in the same folder.
-4. Launch Jupyter Notebook:
-
-   ```bash
-   jupyter notebook
-   ```
-5. Open `Churn_Analysis.ipynb` and run all cells.
+* **Python 3**
+* **Pandas**
+* **NumPy**
+* **Matplotlib**
+* **Seaborn**
+* **SQLite**
+* **SQL**
+* **Jupyter Notebook**
 
 ---
 
-## Learning Outcomes
+## 🚀 How to Run
 
-This project demonstrates practical skills in:
+### 1. Clone the repository
 
-* SQL database handling
-* Data cleaning
+```bash
+git clone https://github.com/Shrey2503/customer-churn-analysis.git
+cd customer-churn-analysis
+```
+
+### 2. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Launch Jupyter Notebook
+
+```bash
+jupyter notebook
+```
+
+### 4. Run the analysis
+
+Open:
+
+```text
+notebooks/Churn_Analysis.ipynb
+```
+
+Run the notebook cells to reproduce the data preparation, analysis, visualizations, and results.
+
+---
+
+## 📚 Learning Outcomes
+
+This project demonstrates practical experience with:
+
+* SQL and SQLite database handling
+* Python-based data analysis
+* Data cleaning and preprocessing
 * Feature engineering
-* Exploratory Data Analysis (EDA)
+* Exploratory Data Analysis
 * Business metric calculation
-* Data visualization
 * Customer churn analysis
+* Data visualization
+* Translating analytical findings into business insights
 
 ---
 
-## Author
+## 👨‍💻 Author
 
 **Shreyash Vats**
+
 B.Tech CSE | Aspiring Data Analyst
 
-GitHub: [@Shrey2503](https://github.com/Shrey2503)  
-Repository: [customer-churn-analysis](https://github.com/Shrey2503/customer-churn-analysis)
+**Skills:** SQL · Python · Power BI · Excel
+
+[GitHub](https://github.com/Shrey2503) · [LinkedIn](https://www.linkedin.com/in/shreyash-vats-1a22232a4/)
+
+---
+
+## 📄 License
+
+This project is licensed under the **MIT License**. See the `LICENSE` file for details.
